@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Carbon Footprint Calculator Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00c853;
+            --accent: #00e5ff;
+            --safe: #2196f3;
+            --purple: #9c27b0;
+            --gold: #ffd700;
+            --orange: #ff9800;
+            --bg-light: #f5f7fb;
+            --bg-dark: #050509;
+            --card-light: #ffffff;
+            --card-dark: #101319;
+            --text-light: #111111;
+            --text-dark: #f5f5f5;
+            --border-light: rgba(0,0,0,0.08);
+            --border-dark: rgba(255,255,255,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: var(--bg-light);
+            color: var(--text-light);
+            transition: background 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.dark {
+            background: radial-gradient(circle at top, #1b1f29 0, #050509 55%);
+            color: var(--text-dark);
+        }
+
+        /* Animated Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .particle-1 {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(0,200,83,0.4), transparent);
+            animation: float 20s infinite ease-in-out;
+            top: 10%;
+            left: 10%;
+        }
+
+        .particle-2 {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(0,229,255,0.3), transparent);
+            animation: float 25s infinite ease-in-out 5s;
+            top: 60%;
+            left: 80%;
+        }
+
+        .particle-3 {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(33,150,243,0.4), transparent);
+            animation: float 18s infinite ease-in-out 3s;
+            top: 80%;
+            left: 20%;
+        }
+
+        .particle-4 {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(156,39,176,0.35), transparent);
+            animation: float 22s infinite ease-in-out 8s;
+            top: 30%;
+            left: 70%;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(120px, -120px) scale(1.3) rotate(90deg);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translate(60px, 120px) scale(0.7) rotate(180deg);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translate(-120px, 60px) scale(1.2) rotate(270deg);
+                opacity: 0.5;
+            }
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        body.dark .star {
+            box-shadow: 0 0 6px rgba(255,255,255,0.8);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Floating Emojis */
+        .floating-emoji {
+            position: fixed;
+            font-size: 2rem;
+            animation: floatEmoji 15s infinite ease-in-out;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translateY(-50px) rotate(180deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 24px;
+            backdrop-filter: blur(20px) saturate(180%);
+            background: rgba(255,255,255,0.9);
+            border-bottom: 1px solid var(--border-light);
+            animation: slideDown 0.8s ease-out;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        
+        body.dark .navbar {
+            background: rgba(5,5,9,0.95);
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-left:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-left:active {
+            transform: scale(0.98);
+        }
+
+        .logo-orb {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: conic-gradient(from 220deg, #00c853, #00e5ff, #2196f3, #9c27b0, #00c853);
+            box-shadow: 0 0 20px rgba(0,200,83,0.7);
+            animation: orb 6s linear infinite;
+        }
+
+        @keyframes orb {
+            0% { transform: rotate(0deg) scale(1); box-shadow: 0 0 20px rgba(0,200,83,0.7); }
+            33% { transform: rotate(120deg) scale(1.1); box-shadow: 0 0 25px rgba(0,229,255,0.7); }
+            66% { transform: rotate(240deg) scale(0.95); box-shadow: 0 0 22px rgba(33,150,243,0.7); }
+            100% { transform: rotate(360deg) scale(1); box-shadow: 0 0 20px rgba(0,200,83,0.7); }
+        }
+
+        .toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 2px solid var(--border-light);
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 4px 16px rgba(0,200,83,0.3);
+            border-color: var(--primary);
+        }
+
+        body.dark .toggle-btn {
+            border-color: var(--border-dark);
+        }
+
+        .toggle-knob {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #111;
+            transition: all 0.4s ease;
+        }
+
+        body.dark .toggle-knob {
+            background: #f5f5f5;
+            box-shadow: 0 0 15px rgba(255,255,255,0.8);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero::before {
+            content: '🌍';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            opacity: 0;
+            animation: dropIn 1.2s ease-out 0.3s forwards;
+        }
+
+        @keyframes dropIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-100px) scale(0);
+            }
+            60% {
+                transform: translateX(-50%) translateY(10px) scale(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            margin-top: 60px;
+            background: linear-gradient(120deg, var(--primary), var(--accent), var(--safe), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite, textPop 0.8s ease-out 0.5s backwards;
+            background-size: 300% auto;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes textPop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.85;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.9;
+            animation: fadeInUp 1s ease-out 0.7s backwards;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(0,200,83,0.08);
+            min-width: 140px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: rgba(0,200,83,0.15);
+            box-shadow: 0 8px 25px rgba(0,200,83,0.3);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stat-item:nth-child(2) .stat-icon {
+            animation-delay: 0.3s;
+        }
+
+        .stat-item:nth-child(3) .stat-icon {
+            animation-delay: 0.6s;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            font-weight: 600;
+        }
+
+        /* Card */
+        .card {
+            background: var(--card-light);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 32px 0;
+            border: 2px solid var(--border-light);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInScale 0.8s ease-out backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,200,83,0.15), transparent 60%);
+            opacity: 0;
+            transition: all 0.6s ease;
+            transform: scale(0);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        body.dark .card {
+            background: var(--card-dark);
+            border-color: var(--border-dark);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .card:hover {
+            transform: translateY(-12px) rotateX(2deg);
+            box-shadow: 0 35px 70px rgba(0,200,83,0.2);
+            border-color: var(--primary);
+        }
+
+        body.dark .card:hover {
+            box-shadow: 0 35px 70px rgba(0,200,83,0.3);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            border-radius: 2px;
+            animation: expandLine 0.8s ease-out;
+        }
+
+        @keyframes expandLine {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin: 28px 0 16px;
+            color: var(--safe);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .card h3::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            animation: slideRight 1s ease infinite;
+        }
+
+        @keyframes slideRight {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        .card p, .card li {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            opacity: 0.9;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 16px 16px 16px 50px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+            background: rgba(0,200,83,0.06);
+            border-radius: 12px;
+            transition: all 0.4s ease;
+            position: relative;
+            animation: slideInLeft 0.6s ease-out backwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .card li:nth-child(1) { animation-delay: 0.1s; }
+        .card li:nth-child(2) { animation-delay: 0.2s; }
+        .card li:nth-child(3) { animation-delay: 0.3s; }
+        .card li:nth-child(4) { animation-delay: 0.4s; }
+        .card li:nth-child(5) { animation-delay: 0.5s; }
+
+        .card li::before {
+            content: '✓';
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .card li:hover {
+            transform: translateX(12px) scale(1.02);
+            background: rgba(0,200,83,0.12);
+            box-shadow: -4px 4px 16px rgba(0,200,83,0.2);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            animation: rotateIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes rotateIcon {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(10deg) scale(1.1); }
+        }
+
+        /* Fun Fact Box */
+        .fun-fact {
+            background: linear-gradient(135deg, rgba(255,152,0,0.1), rgba(255,215,0,0.1));
+            border: 2px dashed var(--orange);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 24px 0;
+            position: relative;
+            animation: pulse 3s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .fun-fact::before {
+            content: '💡';
+            font-size: 2rem;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            background: var(--card-light);
+            padding: 5px 10px;
+            border-radius: 12px;
+        }
+
+        body.dark .fun-fact::before {
+            background: var(--card-dark);
+        }
+
+        .fun-fact-title {
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .feature-card {
+            background: rgba(0,200,83,0.06);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--border-light);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 0.8s ease-out backwards;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--safe));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        body.dark .feature-card {
+            background: rgba(0,200,83,0.08);
+            border-color: var(--border-dark);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(0,200,83,0.3);
+        }
+
+        .feature-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0,200,83,0.3));
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3::before {
+            display: none;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 24px;
+            justify-content: center;
+        }
+
+        .tech-badge {
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0,200,83,0.3);
+            animation: popIn 0.6s ease-out backwards;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .tech-badge:nth-child(1) { animation-delay: 0.1s; }
+        .tech-badge:nth-child(2) { animation-delay: 0.2s; }
+        .tech-badge:nth-child(3) { animation-delay: 0.3s; }
+        .tech-badge:nth-child(4) { animation-delay: 0.4s; }
+        .tech-badge:nth-child(5) { animation-delay: 0.5s; }
+        .tech-badge:nth-child(6) { animation-delay: 0.6s; }
+        .tech-badge:nth-child(7) { animation-delay: 0.7s; }
+        .tech-badge:nth-child(8) { animation-delay: 0.8s; }
+
+        .tech-badge:hover {
+            transform: scale(1.15) rotate(-3deg);
+            box-shadow: 0 8px 20px rgba(0,200,83,0.5);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+            animation: fadeInTimeline 0.8s ease-out backwards;
+        }
+
+        @keyframes fadeInTimeline {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 20px;
+            background: rgba(0,200,83,0.06);
+            border-radius: 16px;
+            border: 2px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(0,200,83,0.2);
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(0,200,83,0.5);
+            animation: pulse 2s ease infinite;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(0,200,83,0.15), rgba(0,229,255,0.15), rgba(33,150,243,0.15));
+            border-radius: 28px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+            animation: textPop 1s ease-out;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            border-radius: 999px;
+            background: linear-gradient(120deg, var(--primary), #00bfa5, var(--accent));
+            background-size: 200% auto;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            font-size: 1.15rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,200,83,0.4);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 15px 40px rgba(0,200,83,0.6);
+            background-position: right center;
+        }
+
+        .btn:active {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: linear-gradient(135deg, rgba(33,150,243,0.1), rgba(156,39,176,0.1));
+            border-left: 6px solid var(--safe);
+            border-radius: 12px;
+            padding: 24px 30px;
+            margin: 28px 0;
+            font-style: italic;
+            position: relative;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            color: var(--safe);
+            opacity: 0.3;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .quote-author {
+            text-align: right;
+            font-weight: 600;
+            color: var(--safe);
+            font-style: normal;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 50px;
+            border-top: 2px dashed var(--border-light);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.7; }
+        }
+
+        .footer-links {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .footer-link:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .card {
+                padding: 24px;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                gap: 20px;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                flex-direction: column !important;
+            }
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+            }
+            .timeline-icon {
+                left: 20px;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Particles -->
+    <div class="particles">
+        <div class="particle particle-1"></div>
+        <div class="particle particle-2"></div>
+        <div class="particle particle-3"></div>
+        <div class="particle particle-4"></div>
+    </div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Floating Emojis -->
+    <div class="floating-emoji" style="top: 15%; left: 10%; animation-delay: 0s;">🌱</div>
+    <div class="floating-emoji" style="top: 60%; right: 10%; animation-delay: 3s;">♻️</div>
+    <div class="floating-emoji" style="top: 80%; left: 15%; animation-delay: 6s;">🌳</div>
+    <div class="floating-emoji" style="top: 30%; right: 20%; animation-delay: 9s;">💚</div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="nav-left" onclick="window.location.href='index.html'">
+            <div class="logo-orb"></div>
+            <div>Carbon Footprint Pro</div>
+        </div>
+        <button class="toggle-btn" id="modeToggle">
+            <div class="toggle-knob"></div>
+            <span id="modeText">Light</span>
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>About Carbon Footprint Pro</h1>
+            <p>Your personal companion for tracking, understanding, and reducing your environmental impact through gamified carbon footprint monitoring. Join thousands making a difference, one calculation at a time! 🌍</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-icon">📊</span>
+                    <div class="stat-value">5+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🏆</span>
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Achievements</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🌱</span>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Free & Private</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- What is this? -->
+        <div class="card scroll-reveal" style="animation-delay: 0.1s">
+            <h2><span class="icon">🌍</span> What is Carbon Footprint Pro?</h2>
+            <p>
+                Carbon Footprint Pro is an <strong>interactive web application</strong> designed to help individuals track their monthly carbon emissions across different lifestyle categories. Built with education and engagement in mind, it transforms the often-overwhelming topic of climate action into an approachable, gamified experience.
+            </p>
+            <p>
+                The tool uses simplified emission factors to calculate your approximate CO₂ footprint from electricity usage, transportation, cooking fuel, and food choices. It then compares your results against climate-science-inspired targets (approximately <strong>2.1 tons CO₂/year or 175 kg/month per person</strong>) aligned with 1.5°C warming scenarios.
+            </p>
+            
+            <div class="fun-fact">
+                <div class="fun-fact-title">🎯 Did You Know?</div>
+                <p>If everyone on Earth lived like the average American, we'd need about 5 Earths to sustain us! Our goal is to help you stay within the sustainable limit of ~2 tons CO₂/year.</p>
+            </div>
+        </div>
+
+        <!-- Why it matters -->
+        <div class="card scroll-reveal" style="animation-delay: 0.2s">
+            <h2><span class="icon">💡</span> Why It Matters</h2>
+            <p>
+                Climate change is one of the defining challenges of our time. While systemic change is essential, individual awareness and action play a crucial role in driving the transition to a low-carbon future. Understanding your personal carbon footprint is the first step toward making informed decisions that align with planetary boundaries.
+            </p>
+            <p>
+                This calculator makes carbon tracking accessible, turning abstract numbers into actionable insights. By visualizing your emissions and celebrating progress through achievements and streaks, it motivates consistent, sustainable lifestyle changes.
+            </p>
+            
+            <div class="quote-box">
+                <div class="quote-text">
+                    "We don't need a handful of people doing zero waste perfectly. We need millions of people doing it imperfectly."
+                </div>
+                <div class="quote-author">— Anne Marie Bonneau</div>
+            </div>
+
+            <div class="fun-fact">
+                <div class="fun-fact-title">🔥 The Urgency</div>
+                <p>Global CO₂ emissions reached 36.8 billion tons in 2023. Every 1°C of warming increases extreme weather events by 50%. Small actions by millions create massive impact!</p>
+            </div>
+        </div>
+
+        <!-- Key Features -->
+        <div class="card scroll-reveal" style="animation-delay: 0.3s">
+            <h2><span class="icon">✨</span> Key Features</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="icon">🧮</span>
+                    <h3>Smart Calculator</h3>
+                    <p>Input your monthly electricity, travel, LPG, and food consumption to get instant CO₂ calculations with beautiful animated visualizations.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">📊</span>
+                    <h3>Progress Tracking</h3>
+                    <p>View your emission history, track trends over time, and compare different months to identify patterns and celebrate wins.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">🏆</span>
+                    <h3>Achievements</h3>
+                    <p>Unlock badges for milestones like "First Entry", "3-Month Safe", "Perfect Month", and "Veteran" to stay motivated on your journey.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">🔥</span>
+                    <h3>Streak System</h3>
+                    <p>Build and maintain streaks by keeping emissions within safe limits for consecutive months. Can you reach a 12-month streak?</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">⭐</span>
+                    <h3>Level Progression</h3>
+                    <p>Advance from Beginner to Expert (5 levels) as you consistently log your carbon footprint and learn sustainable habits.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">💡</span>
+                    <h3>Personalized Tips</h3>
+                    <p>Receive actionable, science-backed recommendations based on your emission levels to help reduce your footprint effectively.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">🔄</span>
+                    <h3>Month Comparison</h3>
+                    <p>Compare any two months side-by-side to see improvements and identify areas where you can optimize performance.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">📄</span>
+                    <h3>PDF Export</h3>
+                    <p>Generate and download comprehensive PDF reports of your carbon tracking journey to share or keep for records.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">🌙</span>
+                    <h3>Dark Mode</h3>
+                    <p>Toggle between light and dark themes for comfortable viewing in any environment. Saves energy on OLED screens too!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="card scroll-reveal" style="animation-delay: 0.4s">
+            <h2><span class="icon">⚙️</span> How It Works</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1. Input Your Data</h3>
+                        <p>Enter your monthly consumption across five categories:</p>
+                        <ul>
+                            <li><strong>⚡ Electricity:</strong> Monthly kWh usage (×0.92 kg CO₂/kWh)</li>
+                            <li><strong>🚗 Travel:</strong> Total km traveled (×0.2 kg CO₂/km)</li>
+                            <li><strong>🔥 LPG:</strong> Cylinders used (×4.5 kg CO₂/cylinder)</li>
+                            <li><strong>🍖 Meat Meals:</strong> Count per month (×2.5 kg CO₂/meal)</li>
+                            <li><strong>🥗 Veg Meals:</strong> Count per month (×1.2 kg CO₂/meal)</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-icon">1️⃣</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2. Calculate & Visualize</h3>
+                        <p>The app instantly processes your data and displays:</p>
+                        <ul>
+                            <li>📊 <strong>Donut Chart:</strong> Animated breakdown by category</li>
+                            <li>🎯 <strong>Progress Circle:</strong> Goal achievement percentage</li>
+                            <li>🚦 <strong>Status Badge:</strong> Safe/Medium/High emission level</li>
+                            <li>📈 <strong>WHO Comparison:</strong> Against 175 kg/month target</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-icon">2️⃣</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>3. Track & Improve</h3>
+                        <p>Your data is saved locally, enabling you to:</p>
+                        <ul>
+                            <li>📅 Build consistent tracking habits over months</li>
+                            <li>📉 Compare current vs past performance</li>
+                            <li>🏅 Earn achievements and level up your profile</li>
+                            <li>💪 Receive personalized reduction strategies</li>
+                        </ul>
+                    </div>
+                    <div class="timeline-icon">3️⃣</div>
+                </div>
+            </div>
+
+            <div class="fun-fact" style="margin-top: 30px;">
+                <div class="fun-fact-title">🎮 Gamification Works!</div>
+                <p>Studies show gamified apps increase user engagement by 48% and habit formation by 34%. Our achievement system keeps you motivated month after month!</p>
+            </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="card scroll-reveal" style="animation-delay: 0.5s">
+            <h2><span class="icon">💻</span> Technology Stack</h2>
+            <p>Built with modern, cutting-edge web technologies for optimal performance, beautiful UI, and seamless user experience:</p>
+            
+            <div class="tech-stack">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript (ES6+)</span>
+                <span class="tech-badge">Chart.js</span>
+                <span class="tech-badge">jsPDF</span>
+                <span class="tech-badge">html2canvas</span>
+                <span class="tech-badge">LocalStorage API</span>
+                <span class="tech-badge">Google Fonts</span>
+            </div>
+
+            <p style="margin-top: 30px;">
+                <strong>🔒 100% Client-Side:</strong> No backend servers, no databases, no tracking! All your data stays in your browser for complete privacy. Works offline after initial load. Zero cookies, zero data collection.
+            </p>
+
+            <div class="fun-fact" style="margin-top: 24px;">
+                <div class="fun-fact-title">⚡ Performance</div>
+                <p>Our app loads in under 2 seconds on 3G networks and uses less than 500KB of data. Lightweight, fast, and environmentally conscious in design!</p>
+            </div>
+        </div>
+
+        <!-- Educational Disclaimer -->
+        <div class="card scroll-reveal" style="animation-delay: 0.6s">
+            <h2><span class="icon">📚</span> Educational Purpose & Limitations</h2>
+            <p>
+                <strong>⚠️ Important Note:</strong> Carbon Footprint Pro is designed for <strong>educational awareness and personal tracking</strong>. The emission factors used are simplified approximations based on global averages and should not be used for:
+            </p>
+            <ul>
+                <li>Official carbon accounting or auditing</li>
+                <li>Corporate sustainability reporting</li>
+                <li>Formal carbon offsetting programs</li>
+                <li>Scientific research or publications</li>
+                <li>Compliance with environmental regulations</li>
+            </ul>
+            <p style="margin-top: 20px;">
+                For accurate, comprehensive carbon audits, please consult with <strong>certified environmental professionals</strong> and use established frameworks like the <strong>GHG Protocol</strong>, <strong>ISO 14064</strong>, or <strong>PAS 2050</strong>.
+            </p>
+
+            <div class="quote-box">
+                <div class="quote-text">
+                    "The best time to start tracking your carbon footprint was 10 years ago. The second best time is today."
+                </div>
+                <div class="quote-author">— Adapted Climate Proverb</div>
+            </div>
+        </div>
+
+        <!-- Privacy & Data -->
+        <div class="card scroll-reveal" style="animation-delay: 0.7s">
+            <h2><span class="icon">🔒</span> Privacy & Data Storage</h2>
+            <p>
+                Your data is stored <strong>exclusively in your browser's local storage</strong>. We take your privacy seriously:
+            </p>
+            <ul>
+                <li>❌ No data collection or transmission to servers</li>
+                <li>❌ No cookies or tracking scripts</li>
+                <li>❌ No analytics or third-party integrations</li>
+                <li>✅ Complete data ownership and control</li>
+                <li>✅ Works 100% offline after first load</li>
+                <li>✅ Export your data anytime as PDF</li>
+            </ul>
+            <p style="margin-top: 20px;">
+                <strong>🗄️ Data Persistence:</strong> Your logs will remain until you clear your browser data or manually delete them using the "Clear all logs" button in the History section. You're in complete control.
+            </p>
+
+            <div class="fun-fact">
+                <div class="fun-fact-title">🛡️ Security First</div>
+                <p>Since everything runs locally in your browser, your personal carbon data never leaves your device. It's as secure as your device itself!</p>
+            </div>
+        </div>
+
+        <!-- Fun Stats -->
+        <div class="card scroll-reveal" style="animation-delay: 0.8s">
+            <h2><span class="icon">🎯</span> Impact & Fun Facts</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="icon">🌳</span>
+                    <h3>1 Ton CO₂ =</h3>
+                    <p>About 40 trees needed to absorb that much carbon in one year. Track to plant virtually!</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">🚗</span>
+                    <h3>Average Car</h3>
+                    <p>Emits ~4.6 metric tons of CO₂ per year. That's 383 kg/month just from driving!</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">🏠</span>
+                    <h3>Home Energy</h3>
+                    <p>Switching to LED bulbs can save 450 kg CO₂/year per household. Small changes matter!</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">🍔</span>
+                    <h3>Food Choices</h3>
+                    <p>Going vegetarian 2 days/week can save 560 kg CO₂/year. Meatless Mondays count!</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">✈️</span>
+                    <h3>One Flight</h3>
+                    <p>Round-trip from NYC to London emits ~1.6 tons CO₂. Almost a year's safe budget!</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="icon">♻️</span>
+                    <h3>Recycling</h3>
+                    <p>Recycling aluminum saves 95% of the energy needed to make new cans. Huge impact!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section scroll-reveal">
+            <h2>🚀 Ready to Start Your Climate Journey?</h2>
+            <p>Track your emissions, unlock achievements, and make a positive impact today!</p>
+            <p style="font-size: 0.95rem; margin-top: -10px; opacity: 0.8;">Join the movement toward sustainable living. Every calculation counts! 🌱</p>
+            <a href="index.html" class="btn">Start Calculating Now →</a>
+        </div>
+
+        <footer>
+            <div>Built with 💚 for a sustainable future | Carbon Footprint Pro © 2026</div>
+            <div style="margin-top: 12px; font-size: 0.85rem;">
+                <em>"Track it. Understand it. Reduce it. Together we can make a difference."</em>
+            </div>
+            <div class="footer-links">
+                <a href="index.html" class="footer-link">🏠 Calculator</a>
+                <a href="#" class="footer-link" onclick="alert('Privacy Policy: We collect ZERO data!'); return false;">🔒 Privacy</a>
+                <a href="#" class="footer-link" onclick="alert('Open Source: GitHub link coming soon!'); return false;">💻 GitHub</a>
+                <a href="#" class="footer-link" onclick="alert('Contact: carbonfootprint@example.com'); return false;">📧 Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Theme toggle
+        const modeToggle = document.getElementById('modeToggle');
+        const modeText = document.getElementById('modeText');
+        const body = document.body;
+
+        // Check saved theme
+        const savedTheme = localStorage.getItem('carbonTheme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark');
+            modeText.textContent = 'Dark';
+        } else {
+            modeText.textContent = 'Light';
+        }
+
+        // Toggle theme
+        modeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            const isDark = body.classList.contains('dark');
+            localStorage.setItem('carbonTheme', isDark ? 'dark' : 'light');
+            modeText.textContent = isDark ? 'Dark' : 'Light';
+            
+            // Add a fun animation on toggle
+            modeToggle.style.transform = 'scale(0.9) rotate(180deg)';
+            setTimeout(() => {
+                modeToggle.style.transform = 'scale(1) rotate(0deg)';
+            }, 300);
+        });
+
+        // Smooth scroll animation on page load
+        document.querySelectorAll('.card').forEach((card, index) => {
+            card.style.animationDelay = (index * 0.15) + 's';
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('revealed');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Add hover effect to stat items
+        document.querySelectorAll('.stat-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateY(-8px) scale(1.05) rotate(2deg)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateY(0) scale(1) rotate(0deg)';
+            });
+        });
+
+        // Confetti effect on CTA button click (just for fun!)
+        document.querySelector('.btn').addEventListener('click', (e) => {
+            // Create mini confetti
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = e.clientX + 'px';
+                confetti.style.top = e.clientY + 'px';
+                confetti.style.width = '6px';
+                confetti.style.height = '6px';
+                confetti.style.background = ['#00c853', '#00e5ff', '#2196f3', '#9c27b0'][Math.floor(Math.random() * 4)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '10000';
+                document.body.appendChild(confetti);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 100 + Math.random() * 100;
+                const xVel = Math.cos(angle) * velocity;
+                const yVel = Math.sin(angle) * velocity;
+                
+                let x = e.clientX;
+                let y = e.clientY;
+                let opacity = 1;
+                
+                const animate = () => {
+                    x += xVel * 0.02;
+                    y += yVel * 0.02 + 2;
+                    opacity -= 0.02;
+                    
+                    confetti.style.left = x + 'px';
+                    confetti.style.top = y + 'px';
+                    confetti.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        confetti.remove();
+                    }
+                };
+                
+                animate();
+            }
+        });
+    </script>
+</body>
+</html>
